@@ -1,0 +1,21 @@
+set encoding utf8 # This lets us use the Gamma symbol directly
+
+set terminal svg enhanced size 400 300 fname "FiraCode Nerd Font,10" background rgb 'black'
+
+# We don't need a legend
+unset key
+
+# set a label and a title
+set xlabel "ORDER PARAMETER (UNITLESS)" tc 'white'
+set ylabel "FREE ENERGY DENSITY (J m^-2)" tc 'white'
+
+# This tells gnuplot to plot all the points from this file connected with lines
+set style fill transparent solid 0.35 noborder
+set border lc rgb 0xffffff
+
+plot "asymmetric-double-well.dat" using 1:2 with lines lc rgb "steelblue"
+
+# And if you run this script directly as an argument to gnuplot, rather than
+# by loading it within gnuplot, you can uncomment the following to keep the
+# plot window open until clicked. You can save to a file from here.
+pause mouse

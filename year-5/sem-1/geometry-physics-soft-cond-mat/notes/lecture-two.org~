@@ -1,0 +1,47 @@
+#+title: Lecture One
+#+subtitle: Model A
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* Introduction
+- Double welled potential, randomly chooses either +1 or -1 phase
+- No conservation, phase ordering as opposed to phase seperation
+- Ising under Glauber?
+* Model A
+- $\phi (x, t)$ => order parameter / magnetisation
+- we want to find $\frac{\partial \phi}{\partial t}$
+- Analogy to particles
+  - In a 1D dynamics system, there is simple movement to the nearest local minima
+  |---------------------------------------------------------------------------------+------------------------------------------------------------------------------|
+  | Particle                                                                        | Model A                                                                      |
+  |---------------------------------------------------------------------------------+------------------------------------------------------------------------------|
+  | $x$                                                                             | $\phi$                                                                       |
+  | $\frac{1}{\zeta}$                                                               | $\Gamma$                                                                     |
+  | $\frac{\partial U}{\partial x}$                                                 | $\frac{\partial \mathcal{F}}{\partial \phi(x)}$                              |
+  | $\sqrt{2 \frac{k_B T}{\gamma}} q(t)$                                            | $\sqrt{2 \frac{k_B T}{\gamma}} q(x, t)$                                      |
+  | $\langle q(t) \rangle = 0$                                                      | $\langle q(x,t) \rangle = 0$                                                 |
+  | $\langle q(t)^2 \rangle = \delta (t - t')$                                      | $\langle q(x,t)^2 \rangle = \delta (x - x^{\prime}) \delta (t - t^{\prime})$ |
+  | $\frac{\partial x}{\partial t} = \frac{1}{\zeta} \frac{\partial U}{\partial x}$ | $\frac{\partial \phi}{\partial t} = \Gamma \frac{\delta F}{\delta \phi(x)}$  |
+  |---------------------------------------------------------------------------------+------------------------------------------------------------------------------|
+- We see, $\frac{\partial \phi}{\partial t} = \Gamma \frac{\delta F}{\delta \phi(x)}$
+- recall, $f = \frac{a}{2} \phi^2 + \frac{b}{4} \phi^4 + \frac{\kappa}{2} (\nabla \phi)^2$
+- Therefore $\frac{\partial \phi}{\partial t} = \Gamma a \left[\phi(x,t) - \phi(x,t)^3\right] + \Gamma \kappa \nabla^2 \phi(x,t)$
+- First part is called reaction, second part is called diffusion. Hence the model is a reaction diffusion model
+- We need to add noise, this is currently entirely determinisitic
+- for particle model noise is $\sqrt{2 \frac{k_B T}{\gamma}} q(t)$
+- Similarly we have noisy model A as $\Gamma a \left[\phi(x,t) - \phi(x,t)^3\right] + \Gamma \kappa \nabla^2 \phi(x,t) + \sqrt{2 k_B T \Gamma} q(x,t)$
+- where, $\langle q(x,t) \rangle = 0$ and $\langle q(x,t) q(x,t) \rangle = \delta(x - x') \delta (t - t')$
+* Similar Examples
+- $F_1 = \int \frac{\kappa}{2} (\nabla \phi(y))^2 dy$ -> du du du du Max Vestappen
+  - We use the delta function method
+  - $\frac{\partial x_i}{\partial x_j} = \delta_{ij}$ -> $\frac{\delta \phi(x)}{\delta \phi(y)} = \delta(x - y)$
+  - $\frac{\delta F_1}{\delta \phi} = \frac{\kappa}{2} \int \frac{d (\nabla \phi(y))^2}{d \phi(y)} \frac{dy}{dx} dy$
+  - $\implies \frac{\delta F_1}{\delta \phi} = \frac{\kappa}{2} \int 2 \nabla^2 \phi(y) \delta(x - y) dy$
+  - $\implies \frac{\delta F_1}{\delta \phi} = \kappa \nabla^2 \phi(x)$
+  - This is the same result as what we got with Euler-Lagrange equations
+- $f = \frac{a}{2}\phi^2 + \frac{a}{4}\phi^4 - \frac{\kappa}{2} (\nabla \phi)^2 + \frac{\kappa^2}{2} \frac{(\triangle \phi)^2}{(\nabla \phi)^2}$
+  - $\kappa^2 (\nabla^2)^2 \phi(x)$
+- $F_3 = \frac{\kappa_3}{2} \int \partial_\alpha \partial_\beta \partial_\gamma \phi(y) \partial_\alpha \partial_\beta \partial_\gamma \phi(x) d^3y$
+  - $\kappa_3 (\nabla^2)^3 \phi(x)$

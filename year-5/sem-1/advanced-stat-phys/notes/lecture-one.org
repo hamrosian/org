@@ -1,0 +1,58 @@
+#+title: Lecture One
+#+subtitle: Statistical Physics Recap
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* Course Info
+- Lecture 5 and Lecture 8 Cancelled
+- Lecture 4 Guest Lecturer
+
+* Introduction
+- Micro Canonical Ensemble
+  - Energy Fixed
+- Canonical Ensemble
+  - Temperature Fixed
+- Gibb's Canonical Ensemble
+  - Temperature Fixed
+  - Additional generalised thermodynamic variable fixed
+- Grand Canonical Ensemble
+- We can simply use Z and F to represent all of these (since for statistical physics purposes the differences don't matter)
+
+** Cumulant Notation
+The cumulants of a random variable X are defined using the cumulant-generating function K(t), which is the natural logarithm of the moment-generating function $K(t)$.
+
+$$K(t) = \log E \left[ e^{t X} \right]$$
+
+The cumulants κn are obtained from a power series expansion of the cumulant generating function
+
+$$K(t) = \sum^{\infty}_{n=0} k_n \frac{t^n}{n!}$$
+
+Now, if we take $K_n(X)$ to be the n^{th} cumulant of $X$, $\langle X \rangle$ to be the mean value, then the following properties of the cumulants are true.
+
+1. The first cumulant $K_1(X)$ is simply the mean $\langle X \rangle$ of the distribution.
+2. The second cumulant $K_2(X)$ is the variance ${\langle X \rangle}^2 - \langle X^2 \rangle$, also known as the second central moment.
+3. The third cumulant $K_3(X)$ is the third central moment.
+
+In our notation we shall be writing the first cumulant as ${\langle X \rangle}_1$, the second cumulant as ${\langle X \rangle}_2$, and so forth until the n^{th} cumulant as ${\langle X \rangle}_n$
+** Heat Capacity
+- Varaince of the Hamiltonian => $(k_B T)^2 C_v$
+  - Proof:
+    \begin{align}
+      \langle \mathcal{H^2} \rangle - {\langle \mathcal{H} \rangle}^2 &= \frac{d^2}{d \beta^2} \ln Z \\
+      \text{var}({\mathcal{H}}) &= \frac{dU}{d \beta} \\
+      \text{var}({\mathcal{H}}) \frac{d \beta}{dT} &= \frac{d \beta}{dT} \frac{dU}{d\beta} \\
+      \frac{\text{var}({\mathcal{H}})}{(k_B T)^2} &= \frac{dU}{dT} = C_v
+    \end{align}
+- At phase transitions, heat capacity goes to \infty (since you can input large amounts of energy without a change in temperature), therefore the variance in the Hamiltonian also goes to \infty.
+* Ising Model
+- $$ \mathcal{H} = J \sum^{N}_{ \langle i,j \rangle } \left[ \sigma_i \sigma_j \right] $$
+- $J_{ij} = \begin{cases} J & \dots & \text{(for nearest neighbour)} \\  0 & \dots & \text{otherwise} \end{cases}$
+- Uncoupled Ising - 0D
+  - $\mathcal{H} = J \sum^{N}_{i=0) \sigma_i$, since there are no interactions.
+  - 
+  - NO Phase Transition
+- Ising Ring - 1D
+  - Periodic Boundary Conditions
+  - 

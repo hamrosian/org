@@ -1,0 +1,67 @@
+#+title: Swedish Models (that will ruin you)
+#+subtitle: Lecture Three
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* Introduction
+- Modelling diamond and graphite ab-initio: Pretty hard
+- We use a simpler crystal, the sodium chloride crystal
+* NaCl Crystal
+- Using the single ion-ion energy over a mole of atoms we can calculate the total internal energy
+- $U_T = \frac{N_A}{2} \sum_{i=0}^\infty N_i 1.481 \epsilon \left[\pm \left(\frac{\sigma}{r_i}\right) + \left(\frac{\sigma}{r_i}\right)^9\right]$
+- We can use Ewald summation to see that $U_T = 0.741 \epsilon N_A \left[6\left(\frac{\sigma}{r_1}\right)^9 - 1.75 \left(\frac{\sigma}{r_1}\right)^1\right]$
+- $B_S = V \left(\frac{\partial^2 U}{\partial V^2}\right)_S = 20.4$ GPa
+- Simple methods work relatively well, Complex methods like DFT work better
+- DFT can calculate the enthalpy, and if we set $T = 0$, enthalpy = gibb's free energy i.e. $H = G$
+- Therefore, we can calculate compressibility and volume for diamond and graphite
+- Using this $P_{trans} = 23 GPa$, unfeasible for the 1960s
+- In reality the value is around 7 GPa
+  - Americans manage to make artificial diamonds
+  - Normal Sweden L
+- Where did we go wrong
+  - Trusted the Swedes, big mistake
+  - Didn't account for activation energy
+  - P-V relation is not linear, $E$ is of form $\frac{1}{x}$, so at lower $V$, $P$ increases exponentially
+* A Better Model
+- Experimental data suggests $\frac{d B_T}{dP}$ is linear
+- So we can say $B_T(P) = B_0 + B^\prime_0 P$, $B^\prime_0 = \frac{d B_0}{dP}$ at $P = 0$
+- But also $B_T(P) = -V \left(\frac{\partial P}{\partial V}\right)_T$
+- Using both equations, $B_T = \frac{- \partial P}{B_0 + B^\prime_0 P} = \frac{\partial V}{V}$
+  - $\implies B_T = \frac{-1}{B^\prime_0} \ln \left(\frac{B_0 + B^\prime_0 P}{B_0}\right) = \ln \frac{V}{V_0}$
+  - $\implies V = V_0 \left[1+\frac{B^\prime_0 P}{B_0}\right]^{\frac{-1}{B^\prime_0}}$
+  - This is the Murnaghan Equation of State
+- Good at low pressure, not so good at high pressure
+* A Better Better Model
+- We can use $F$ as our energy instead of $G$
+- $F = U - TS = - SdT - PdV$, $P = \left(\frac{\partial F}{\partial V}\right)_T$
+- For full derivation see Poirier
+- We start with a finite volumetric strain parameter $f = \frac{1}{2} \left[\left(\frac{V_0}{V}\right)^{\frac{2}{3}} - 1\right]$
+- Can be understood as the relative displacement of particles upon a volume change
+- We can expand F in terms of f, around f = 0
+  - $F = \frac{1}{2} A f^2 + \frac{1}{6} B f^3 + \frac{1}{24} C f^4 + \dots$
+  - To the second order this is just Hooke's law
+- Recall, $P = \left(-\frac{\partial F}{\partial V}\right)_T \implies \left(-\frac{\partial F}{\partial f} \frac{\partial f}{\partial V}\right)_T$
+  - Using this, we have $P = \frac{\partial F}{\partial f} \frac{1}{3V_0} (1+2f)^{\frac{5}{2}}$
+  - And $\frac{\partial F}{\partial f} = C_1 f + \frac{1}{2} C_2 f^2 + \frac{1}{6} C_3 f^3 + \dots$
+- Using just third order series we have a relation
+  - $P = \frac{1}{3V_0}(1+ 2f)^\frac{5}{2} \cdot (Af + Bf^2/2)$
+  - $P = \frac{3B_0}{2} \left[\left(\frac{V_0}{V}\right)^{\frac{7}{3}} - \left(\frac{V_0}{V}\right)^{\frac{5}{3}}\right]\left[1 + \frac{3}{4}(B^\prime_0 - 4) \left[\left(\frac{V_0}{V}\right)^{\frac{2}{3}} - 1\right]\right]$
+- This is the Birch-Murnaghan Equation of State
+- Another popular model is the Vinet Model and Equation of State
+  - $P = 3B_0 \left(\frac{V}{V_0}\right)^{-\frac{2}{3}} \left[1-\left(\frac{V}{V_0}\right)^{\frac{1}{3}}\right] \exp \left(\frac{3}{2} (B^\prime_0 - 1) \left[1 - \left(\frac{V}{V_0}\right)^{\frac{1}{3}}\right]\right)$
+* Francis Birch was a Funny Guy
+- In one of his papers Francis Birch published the following guide.
+#+begin_quote
+Unwary readers should take warning that ordinary language undergoes modification to a high pressure form when applied to the interior of the earth. A few examples of equivalents are as follows.
+|-----------------------+-----------------------------------|
+| High Pressure Form    | Ordinary Meaning                   |
+|-----------------------+-----------------------------------|
+| certain               | dubious                           |
+| undoubtedly           | perhaps                           |
+| positive proof        | vague suggestion                  |
+| unanswerable argument | trivial objection                 |
+| pure iron             | uncertain mixture of all elements |
+|-----------------------+-----------------------------------|
+#+end_quote

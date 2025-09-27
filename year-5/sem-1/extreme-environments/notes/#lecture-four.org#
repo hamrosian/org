@@ -1,0 +1,33 @@
+#+title: Swedish Models (that will ruin you)
+#+subtitle: Lecture Three
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* Change
+- We use the maxwell relations to derive the change in P and T with respect to V and S
+- Maxwell relations: \left(\frac{\partial y}{\partial x}\right)_z = \left(\frac{\partial x}{\partial y}right)_z^{-1}
+  - Use the thermodynamic square to remember
+    +---+---+---+
+    | -S | U | V |
+    |----+---+---|
+    | H  |   | F |
+    |----+---+---|
+    | -P | G | T |
+    |----+---+---|
+- We get the Gruneisen Parameter and its resultant equations
+  - \gamma = \frac{\alpha B_T V}{C_V}
+  - \alpha = \frac{1}{V}
+- Since \alpha \neq 0, we cannot decouple P from T
+- The change between P and T should be intuitive
+  - As we increase temperature, molecules go up in kinetic energy
+  - But the actual potential is anharmonic, so for an increase in energy there is more movement away from 0 than towards it
+  - This means that there is a change in r_0 away from 0
+  - Hence the relation between T and V
+- \Delta P = \frac{\gamma \Delta U}{V}
+- \gamma is temperature independent
+  - \gamma = \frac{\sum_{k,s} \gamma_{k_s} c_{v_s}(k,t)}{\sum_{k,s} c_{v_s}(k,t)}
+  - \gamma_{k_s} = - \frac{\partial(\ln(\omega_s(k)))}{\partial \ln(V)} = - \frac{\partial(\ln \omega_D)}{\partial (\ln V)}
+- U = U_{eq} + U_{zp} + U_{th}
+- \implies U = U_{eq} + \frac12 \sum_{k,s} \hbar \omega_s(k) + \sum_{k,s} \frac{\hbar \omega_s(k)}{\exp(\beta \hbar \omega_s(k)) - 1}

@@ -1,0 +1,54 @@
+#+title: Lecture Three
+#+subtitle: Model A Dynamics
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* Model A Dynamics
+- Model A - Global Magnetisation Non-Conserved
+  - Physically analagous to overdamped motion
+  - $\frac{d\phi}{dt} = - \Gamma \frac{\delta F}{\delta \phi}$
+    - $- \frac{\delta F}{\delta \phi}$ => Some generalised force
+    - $\Gamma$ => Some generalised friction / resistance
+  - $\frac{d F}{dt} = \int \frac{\delta F}{\delta \phi} \frac{\partial \phi}{\partial t} d^3 x$
+  - $\implies \frac{d F}{dt} = -\Gamma \int \left(\frac{\delta F}{\delta \phi}\right)^2 d^3 x$
+  - $\therefore \frac{d F}{dt} \leq 0$, since $\left(\frac{\delta F}{\delta \phi}\right)^2$ is always positive
+  - at $t_0$, $\phi = \phi_0 = 0$
+** Early Time Dynamics: Domain Formation
+- $f = - \frac{a \phi^2}{2} + \frac{a \phi^4}{4} + - \frac{\kappa}{2} \left( \nabla \phi \right)^2$
+- $\frac{d \phi}{dt} = -\Gamma \left[ -a \phi + a \phi^3 - \kappa \nabla^2 \phi \right]$
+- Consider a small $\delta \phi$ and linearise the equation
+  - $\frac{d}{dt} \delta \phi = \Gamma \left[ a \delta \phi + \kappa \nabla^2 \phi \right]$, since $(\delta \phi)^3$ is much smaller than $\delta \phi$
+- Early Time Dynamics
+  - Domain Formation => Small domain, either + or -
+- We use a fourier ansatz
+  - $\delta\phi = A e^{i q \cdot x} e^{\lambda t}$
+- $\lambda$ => growth rate
+  - $\lambda \gt 0$, model grows
+  - $\lambda \lt 0$, model shrinks
+- Plugging the ansatz into the equation we have
+  - $\lambda \delta \phi = \Gamma a \delta \phi - \Gamma \kappa q^2 \delta \phi$
+  - $\implies \frac{\lambda}{\Gamma} = a - \kappa q^2$
+- Since $a$ is positive, and at some given $q$, $a$ and $\kappa q^2$ will be equal, we have one root
+  - $q^* = \sqrt{\frac{a}{k}}$
+  - $q \lt q^*$, mode grows
+  - $q \gt q^*$, mode shrinks
+- Therefore, the system goes to stable modes with big perturbations, but remains unstable with small perturbations
+** Late Time Dynamics: Domain Coarsening
+- Coarsening => Features become less defined
+  - Shrinking / Growth of droplets in the sim
+- Domain Size \approx $t^k$
+- Consider 2 domains: Blue ($\phi \approx -1$) and Red ($\phi \approx 1$)
+- The dynamics will occur at the domain wall, since both blue and red are stable modes with no gradient
+- $\frac{d\phi}{dt} = \frac{\delta \phi}{\delta R} \cdot \frac{\delta R}{\delta t}$ where $R$ is some represenation of the domain wall
+- $\frac{d\phi}{dt} = v \frac{\partial \phi}{\partial n}$, since the motion of the domain wall is dominated by the motion along the normal
+- $v \frac{\partial \phi}{\partial n} = \Gamma \left[ a \phi + a \phi^3 + \kappa \nabla^2 \phi \right]$
+  - $\nabla \phi \approx \vec{n} \frac{\partial \phi}{\partial n}$
+  - $\nabla^2 \phi \approx \nabla \vec{n} + \frac{\partial^2 \phi}{\partial n^2}$
+- Therefore, we have $v \frac{\partial \phi}{\partial n} = \Gamma \left[ a \phi + a \phi^3 + \kappa \left(\nabla \vec{n} + \frac{\partial^2 \phi}{\partial n^2}\right) \right]$
+- $\implies v \approx \Gamma \kappa \nabla \cdot \vec{n}$
+  - $\nabla \cdot \vec{n} \approx \frac{1}{R}$
+  - $\frac{\partial R}{\partial t} \approx \frac{\Gamma \kappa}{R} \implies R \propto t^\frac12$
+  - Bigger domains grow bigger and bigger.
+- R Domain Size (Scaling Approximation)

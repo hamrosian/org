@@ -1,0 +1,30 @@
+#+title: Lecture Two
+#+subtitle: Tranfer Matrices
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* Questions
+- Can I Slow Down? NO
+  - Lovely
+- Lots of Notation? YES
+  - That's ok I guess
+- What is the action?
+  - its the...uh...yeah
+- $\mathcal{W} = -\beta H$
+- $\mathcal{S} = \int \mathcal{L}(q, \beta, t) dt$, where $\mathcal{L} = K - P$
+- if $ -\beta H = \sum_{i}^{N} w_i$, then we can split it into simpler stuff
+- $-\beta H = K \sum \sigma \sigma + h \sum \sigma + g_0$ for the 1D Ising Model
+  - That $g_0$ (representative of some background noise/field) will be important later
+
+* Transfer Matrix
+- Potz model => generalised ising model with q states, q natural
+- $\mathbb{Z} = \trace{T^\mathcal{H}}$
+- $\trace{T^\mathcal{H}} = \sum_{n=0}^{N} \lambda_n^H$
+- for the Ising model, \lambda_0 = Z\cosh{k}, \lambda_1 = Z\sinh{k}
+- Z = \lambda_0 \left( 1 + \frac{\lambda_1}{\lambda_0} \right)
+- Q = \frac{\trace{Q e^{-beta H}}}{\trace{e^{-\beta H}}}
+- \langle \sigma \rangle = \sum \sigma_i T\sigma_i \sigma_j
+- \langle \sigma \rangle = \begin{bmatrix} 1 & 0 \\ 0 & -1\end{bmatrix}
+- 

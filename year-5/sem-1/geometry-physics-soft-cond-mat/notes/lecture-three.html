@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2025-09-23 Tue 12:15 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lecture Three</title>
+<meta name="author" content="Pulkit Mohata" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'Javascript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Lecture Three
+<br />
+<span class="subtitle">Model A Dynamics</span>
+</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgdf60dbf">1. Model A Dynamics</a>
+<ul>
+<li><a href="#org88e41fa">1.1. Early Time Dynamics: Domain Formation</a></li>
+<li><a href="#org353cc08">1.2. Late Time Dynamics: Domain Coarsening</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgdf60dbf" class="outline-2">
+<h2 id="orgdf60dbf"><span class="section-number-2">1.</span> Model A Dynamics</h2>
+<div class="outline-text-2" id="text-1">
+<ul class="org-ul">
+<li>Model A - Global Magnetisation Non-Conserved
+<ul class="org-ul">
+<li>Physically analagous to overdamped motion</li>
+<li>\(\frac{d\phi}{dt} = - \Gamma \frac{\delta F}{\delta \phi}\)
+<ul class="org-ul">
+<li>\(- \frac{\delta F}{\delta \phi}\) =&gt; Some generalised force</li>
+<li>\(\Gamma\) =&gt; Some generalised friction / resistance</li>
+</ul></li>
+<li>\(\frac{d F}{dt} = \int \frac{\delta F}{\delta \phi} \frac{\partial \phi}{\partial t} d^3 x\)</li>
+<li>\(\implies \frac{d F}{dt} = -\Gamma \int \left(\frac{\delta F}{\delta \phi}\right)^2 d^3 x\)</li>
+<li>\(\therefore \frac{d F}{dt} \leq 0\), since \(\left(\frac{\delta F}{\delta \phi}\right)^2\) is always positive</li>
+<li>at \(t_0\), \(\phi = \phi_0 = 0\)</li>
+</ul></li>
+</ul>
+</div>
+<div id="outline-container-org88e41fa" class="outline-3">
+<h3 id="org88e41fa"><span class="section-number-3">1.1.</span> Early Time Dynamics: Domain Formation</h3>
+<div class="outline-text-3" id="text-1-1">
+<ul class="org-ul">
+<li>\(f = - \frac{a \phi^2}{2} + \frac{a \phi^4}{4} + - \frac{\kappa}{2} \left( \nabla \phi \right)^2\)</li>
+<li>\(\frac{d \phi}{dt} = -\Gamma \left[ -a \phi + a \phi^3 - \kappa \nabla^2 \phi \right]\)</li>
+<li>Consider a small \(\delta \phi\) and linearise the equation
+<ul class="org-ul">
+<li>\(\frac{d}{dt} \delta \phi = \Gamma \left[ a \delta \phi + \kappa \nabla^2 \phi \right]\), since \((\delta \phi)^3\) is much smaller than \(\delta \phi\)</li>
+</ul></li>
+<li>Early Time Dynamics
+<ul class="org-ul">
+<li>Domain Formation =&gt; Small domain, either + or -</li>
+</ul></li>
+<li>We use a fourier ansatz
+<ul class="org-ul">
+<li>\(\delta\phi = A e^{i q \cdot x} e^{\lambda t}\)</li>
+</ul></li>
+<li>\(\lambda\) =&gt; growth rate
+<ul class="org-ul">
+<li>\(\lambda \gt 0\), model grows</li>
+<li>\(\lambda \lt 0\), model shrinks</li>
+</ul></li>
+<li>Plugging the ansatz into the equation we have
+<ul class="org-ul">
+<li>\(\lambda \delta \phi = \Gamma a \delta \phi - \Gamma \kappa q^2 \delta \phi\)</li>
+<li>\(\implies \frac{\lambda}{\Gamma} = a - \kappa q^2\)</li>
+</ul></li>
+<li>Since \(a\) is positive, and at some given \(q\), \(a\) and \(\kappa q^2\) will be equal, we have one root
+<ul class="org-ul">
+<li>\(q^* = \sqrt{\frac{a}{k}}\)</li>
+<li>\(q \lt q^*\), mode grows</li>
+<li>\(q \gt q^*\), mode shrinks</li>
+</ul></li>
+<li>Therefore, the system goes to stable modes with big perturbations, but remains unstable with small perturbations</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org353cc08" class="outline-3">
+<h3 id="org353cc08"><span class="section-number-3">1.2.</span> Late Time Dynamics: Domain Coarsening</h3>
+<div class="outline-text-3" id="text-1-2">
+<ul class="org-ul">
+<li>Coarsening =&gt; Features become less defined
+<ul class="org-ul">
+<li>Shrinking / Growth of droplets in the sim</li>
+</ul></li>
+<li>Domain Size &asymp; \(t^k\)</li>
+<li>Consider 2 domains: Blue (\(\phi \approx -1\)) and Red (\(\phi \approx 1\))</li>
+<li>The dynamics will occur at the domain wall, since both blue and red are stable modes with no gradient</li>
+<li>\(\frac{d\phi}{dt} = \frac{\delta \phi}{\delta R} \cdot \frac{\delta R}{\delta t}\) where \(R\) is some represenation of the domain wall</li>
+<li>\(\frac{d\phi}{dt} = v \frac{\partial \phi}{\partial n}\), since the motion of the domain wall is dominated by the motion along the normal</li>
+<li>\(v \frac{\partial \phi}{\partial n} = \Gamma \left[ a \phi + a \phi^3 + \kappa \nabla^2 \phi \right]\)
+<ul class="org-ul">
+<li>\(\nabla \phi \approx \vec{n} \frac{\partial \phi}{\partial n}\)</li>
+<li>\(\nabla^2 \phi \approx \nabla \vec{n} + \frac{\partial^2 \phi}{\partial n^2}\)</li>
+</ul></li>
+<li>Therefore, we have \(v \frac{\partial \phi}{\partial n} = \Gamma \left[ a \phi + a \phi^3 + \kappa \left(\nabla \vec{n} + \frac{\partial^2 \phi}{\partial n^2}\right) \right]\)</li>
+<li>\(\implies v \approx \Gamma \kappa \nabla \cdot \vec{n}\)
+<ul class="org-ul">
+<li>\(\nabla \cdot \vec{n} \approx \frac{1}{R}\)</li>
+<li>\(\frac{\partial R}{\partial t} \approx \frac{\Gamma \kappa}{R} \implies R \propto t^\frac12\)</li>
+<li>Bigger domains grow bigger and bigger.</li>
+</ul></li>
+<li>R Domain Size (Scaling Approximation)</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

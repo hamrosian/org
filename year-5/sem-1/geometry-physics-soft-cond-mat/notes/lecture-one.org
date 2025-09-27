@@ -1,0 +1,76 @@
+#+title: Lecture One
+#+subtitle: Introduction
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* Introduction
+- Course Structure: 3 Parts
+  - Hydrodynamic Models
+    - Writing "Theories" from Free Energy
+    - Model A: Non Conserved Reaction Diffusion
+    - Model B: Conserved Reaction Diffusion
+    - Model H: Conserved Reaction Diffusion with External Flow Field
+  - Liquid Crystals
+  - Polymer Models
+* Hydrodynamic Equations
+- Hydrodynamic => Not necessarily related to water. Simple means that the model is slowly varying in space and time. Continuous derivative and second derivative (for continuous systems).
+- Order Parameter \phi : Local "magnetisation" (but really can be any per particle property)
+  - Measures how "ordered" a system is, i.e. how similar particles that are near each other are.
+- Free Energy $\mathcal{F}$ : Energy but for systems with entropy
+  - Extensive quantity, depends on system size. Can be written as an integral over volume of one or multiple intensive quantities
+  - $\mathcal{F} = \int f(\phi, \nabla \phi) d^3 x$
+  - For Ising model, $f = \frac{a}{2} \phi^2 + \frac{b}{4} \phi^4 + \frac{\kappa}{2} (\nabla \phi)^2$
+  - Clearly $f$ has a homogenous and an inhomogenous part
+- Free Energy -> Functional, Order Parameter -> function. Notationally functionals are written as $\mathcal{F}[\phi]$
+- Physics is given by minimum of $\mathcal{F}$, use Euler-Lagrange equation
+- Euler-Lagrange Equation
+  - $\frac{\delta \mathcal{F}}{\delta \phi} = \frac{\partial f}{\partial \phi} - \nabla \cdot \frac{\partial f}{\partial \nabla \phi} = 0$
+- Considering only homogenous part, i.e. $\kappa = 0$
+  - for $a, b > 0$
+    - single-welled quadratic around 0
+  - for $a < 0$, $b > 0$
+    - double-welled quintic around 0
+- Inhomogenous term related to $(\nabla \phi)^2$, analogous to surface tension.
+* An Example
+\begin{align}
+  f &= \frac{-a}{2}\phi^2 + \frac{a}{4}\phi^4 + \frac{\kappa}{2}\left(\frac{d\phi}{dx}\right)^2 \\
+  \frac{\delta \mathcal{F}}{\delta \phi} &= -a \phi^3 + a\phi^3 - \frac{\kappa}{2} \frac{d}{dx} \frac{d \phi}{d x} \\
+  &\implies - a \phi + a \phi^3 - \frac{\kappa}{2} \frac{d^2 \phi}{dx^2}
+\end{align}
+For this we can use an ansatz. Intuitively, we would only want only one intersection with the x-axis, and the function should be smooth. This fits the hyperbolic tangent function
+
+Using this intuition, we can set our ansatz as $A \tanh{Bx}$
+
+Since $\phi$ only varies between 1 and -1, $A = 0$.
+
+Therefore, our ansatz is $\phi = \tanh{Bx}$
+
+\begin{align}
+  - a \phi + a \phi^3 &= - a \tanh{Bx} + a \tanh^3{Bx} \\
+  &= - a \frac{\sinh{Bx}}{\cosh{Bx}} + a \frac{\sinh^3{Bx}}{\cosh^3{Bx}} \\
+  &= - a \frac{\sinh{Bx}}{cosh^3{Bx}}
+\end{align}
+
+[Author's Note: Don't ask me how the sinh-cosh stuff simplifies ... I couldn't tell you.]
+
+\begin{align}
+  \frac{d}{dx} \phi &= B \frac{1}{\cosh^2{Bx}} \\
+  \frac{d}{d^2 x} \phi &= 2 B^2 \frac{\sinh{Bx}}{\cosh^3{Bx}} 
+\end{align}
+
+We can now use this to calculate the inhomogenous part
+
+\begin{align}
+  \frac{\kappa}{2} \frac{d^2 \phi}{dx^2} &= \frac{\kappa}{2} 2 B^2 \frac{\sinh{Bx}}{\cosh^3{Bx}} \\
+  &= B^2 \kappa \frac{\sinh{Bx}}{\cosh^3{Bx}}
+\end{align}
+
+Combining these, we have,
+
+\begin{align}
+  \frac{\delta \mathcal{F}}{\delta \phi} &= - a \frac{\sinh{Bx}}{cosh^3{Bx}} + B^2 \kappa \frac{\sinh{Bx}}{\cosh^3{Bx}} = 0 \\
+  &\implies B^2 \kappa = a \\
+  &\implies B = \sqrt{\frac{a}{\kappa}}
+\end{align}

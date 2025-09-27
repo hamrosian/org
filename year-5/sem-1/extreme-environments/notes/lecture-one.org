@@ -1,0 +1,72 @@
+#+title: Introduction
+#+subtitle: Lecture One
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* Introduction
+- Course Focus: How to to make extreme conditions.
+- 4 state model, plasma at ~ 1eV temperature
+- Under large pressures - incompressibile limit is a bad approximation
+  - Everything is elastic (in the engineering/material science sense)
+** What Kind of Conditions are "Extreme"
+- Examples of conditions we are interested in
+  1. Interior of Rocky Planets: 360 GPa, 6,000 K
+  2. Interior of Gas Giants: 4,500 GPa, 20,000 K
+  3. Bottom of the Ocean: 110 MPa, < 273.15 K
+  4. Kola Superdeep: 260 MPa, > 373.15 K
+  5. Extreme Life (Hyperpiezophilic Bacteria): 1.2 kbar, < 273.15 K
+- *Celestial Bodies* - Earth => Super Earth (For Democracy!) => Jupiter => Super Jupiters => Brown Dwarfs
+- Understanding Extreme Conditions:
+  - Start with Equation of State using experimental data and theory
+  - Make a model using experimental data on earth
+  - Apply the model to natural examples (like planet interiors, or deep oceans, etc.)
+- *Stellar Explosions* - Supernova Shockwave Radio Bursts
+- *Energetic Materials* - 5 Big Booms! BOOM! BOOM! BOOM! BOOM! BOOM!
+- Applying our knowledge from extreme conditions
+  - North Korea's "Peanut" Bomb - why is it shaped like that?
+  - Inertial Confinement for fusion
+  - Tokomak for plasma fusion - MAGNETS! (Yeah! Science!)
+** How do we generate the extreme conditions
+- Generating extreme conditions: Either really big facilities (National Ignition Facility, California) or really small equipment (Diamond Anvil Cells)
+- Increase pressure really slowly => isothermal, Faster => isentropic, Even Faster => adiabatic or shock compression
+- Big facilities for fast pressure change, Small equipment for slower changes
+** Assessment and the Project
+- Project: Literature Review essentially
+  - Pick a paper
+  - Research question: How do you provide context
+  - Methodology: How do you research the field, What approach to use, Does AI help.
+- Deadlines
+  - Project Selection: 7 Oct 2025
+  - Report: 9 Nov 2025
+  - Slides: 16 Nov 2025
+  - Presentations: 17 Nov 2025 - 28 Nov 2025
+  - Peer Review: 28 Nov 2025
+** Project Papers
+|------------------+------------------------------------------------------------------------------------------------------------+-------------------------+------|
+| First Author     | Title                                                                                                      | Journal                 | Year |
+|------------------+------------------------------------------------------------------------------------------------------------+-------------------------+------|
+| Abu-Shawareb, H. | Lawson Criterion for Ignition Exceeded in an Inertial Fusion Experiment                                    | Physical Review Letters | 2022 |
+| Ashcroft, N.W.   | Metallic hydrogen: A high-temperature superconductor?                                                      | Physical Review Letters | 1968 |
+| Benedetti, L.R.  | Dissociation of CH4 at High Pressures and Temperatures: Diamond Formation in Giant Planet Interiors?       | Science                 | 1999 |
+| Benoit, M.       | Tunnelling and zero-point motion in high-pressure ice.                                                     | Nature                  | 1998 |
+| Cavazzoni, C.    | Superionic and Metallic States of Water and Ammonia at Giant Planet Conditions                             | Science                 | 1999 |
+| Dinklage, A.     | Magnetic configuration effects on the Wendelstein 7-X stellarator                                          | Nature Physics          | 2018 |
+| Drozdov, A.P.    | Conventional superconductivity at 203 kelvin at high pressures in the sulfur hydride system                | Nature                  | 2015 |
+| Dubrovinsky, L.  | Materials synthesis at terapascal static pressures                                                         | Nature                  | 2022 |
+| Eremets, M.I.    | Single-bonded cubic form of nitrogen                                                                       | Nature Materials        | 2004 |
+| Evans, T.E.      | Edge stability and transport control with resonant magnetic perturbations in collisionless tokamak plasmas | Nature Physics          | 2006 |
+| Harder, H.       | A one-plume model of Martian mantle convection                                                             | Nature                  | 1996 |
+| Hu, Q.           | FeO2 and FeOOH under deep lower-mantle conditions and Earth’s oxygen–hydrogen cycles                       | Nature                  | 2016 |
+| Loa, I.          | Extraordinarily complex crystal structure with mesoscopic patterning in barium at high pressure            | Nature Materials        | 2012 |
+| Loubeyre, P.     | Synchrotron infrared spectroscopic evidence of the probable transition to metal hydrogen                   | Nature                  | 2020 |
+| Ma, Y.           | Transparent dense sodium                                                                                   | Nature                  | 2009 |
+| Madhusudhan, N.  | Habitability and Biosignatures of Hycean Worlds                                                            | Astrophysical Journal   | 2021 |
+| Oganov, A.R.     | Theoretical and experimental evidence for a postperovskite phase of MgSiO3 in Earth’s D'' layer            | Nature                  | 2004 |
+| Pearson, D.G.    | Hydrous mantle transition zone indicated by ringwoodite included within diamond                            | Nature                  | 2014 |
+| Pruteanu, C.G.   | When immiscible becomes miscible—Methane in water at high pressures                                        | Science Advances        | 2017 |
+| Sharma, A.       | Microbial Activity at Gigapascal Pressures                                                                 | Science                 | 2002 |
+| Smith, R.F.      | Ramp compression of diamond to five terapascals                                                            | Nature                  | 2014 |
+| Zhang, W.        | Unexpected Stable Stoichiometries of Sodium Chlorides                                                      | Science                 | 2013 |
+|------------------+------------------------------------------------------------------------------------------------------------+-------------------------+------|

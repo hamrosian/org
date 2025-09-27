@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&display=swap");
+
+:root {
+  --bg-color: #ffffee;
+  --bg-accent: #ffffdd;
+  --fg-color: #662244;
+  --fg-accent: #882266;
+  --hl-color: #446622;
+  --hl-accent: #668822;
+  --em-color: #224466;
+  --em-accent: #226688;
+
+  font-size: 16pt;
+  font-family: "Kode Mono", "Courier New", Courier, monospace;
+
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-accent);
+}
+
+body {
+  padding: 1rem;
+  color: var(--fg-color);
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+  color: var(--hl-color);
+}
+
+a:hover {
+  color: var(--hl-accent);
+}
+
+li::marker {
+  color: var(--fg-accent);
+}
+
+body::selection {
+  color: var(--fg-accent);
+  background-color: var(--bg-accent);
+}
+
+b {
+  color: var(--em-color);
+}
+
+b::selection {
+  color: var(--em-accent);
+  background-color: var(--bg-accent);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--em-color);
+}
+
+h1::selection,
+h2::selection,
+h3::selection,
+h4::selection,
+h5::selection,
+h6::selection {
+  color: var(--em-accent);
+  background-color: var(--bg-accent);
+}
+
+#content {
+  padding: 2rem;
+  background-color: var(--bg-color);
+  max-width: 75%;
+  border: 0.1rem solid var(--em-color);
+  border-radius: 0.5rem;
+}
+
+table, th, td{
+  border: 0.1rem solid var(--em-color);
+}
+
+th, td{
+  padding: 0.5rem;
+}
+
+@media print {
+  :root {
+    --bg-color: #ffffff;
+    --bg-accent: #ffffff;
+    --fg-color: #666;
+    --fg-accent: #777;
+    --hl-color: #444;
+    --hl-accent: #555;
+    --em-color: #222;
+    --em-accent: #333;
+    font-size: 10pt;
+  }
+  body {
+    width: 100%;
+    padding: 0;
+  }
+  #content {
+    max-width: 100%;
+    width: auto;
+    padding: 1rem;
+    border: 0;
+  }
+}
