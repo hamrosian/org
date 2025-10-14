@@ -1,0 +1,11 @@
+#+title: Lecture Seven
+#+subtitle: Correlation Functions
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* Landau-Ginzberg to Correlation Functions
+- Helpful Info
+  - $FT[\nabla^2 g(x)] = || k ||^2 g(k)$
+  - $\frac{\delta F}{\delta \phi} = \sum^N_{i=0} (-1)^{i} \nabla^i \frac{\partial f}{\partial \nabla^i \phi}$

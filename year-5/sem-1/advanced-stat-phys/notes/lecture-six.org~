@@ -1,0 +1,120 @@
+#+title: Lecture Three
+#+subtitle: More on the Ising Model
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* Questions
+- What is $z$ in the mean field?
+  - Coordination Number - number of neighbours we are considering in the model. 2 in 1d, 4/8 in 2d, 26 in 3d, 
+- What is Pierls argument?
+  - Just watch the video I guess...
+- Why care about higher dimensions?
+  - It's just easier math, we can work in higher dims and bring it down
+- Piazza?
+  - Uhhh...So...Yeah...Good Question...
+* Ising Oligomers
+- Strange structures with fractional dimensionality (?)
+
+- Bowtie structure
+#+BEGIN_SRC
+  1      5
+  |\    /|
+  | 3--4 |
+  |/    \|
+  2      6
+#+END_SRC
+  - recall, $Z = \sum e^{-\beta H}$
+  - expanding this we get independent sums for the structures. In this case we have triangle one coordinated with triangle 2 independent, triangle two coordinated with triangle 1 independent, and both coordinated independent of one another, and additional non-even terms
+    - $Z = 2^6 \cosh^7 k (1 + 2 \tanh^3 k + \tanh^6 k)$
+  - In general, if N = total spins, E = total edges, l = total loops, L_l = number of spins in loop $l$, then Z = 2^N cosh^E k(1+\sum_{i=0}^{l} tanh^{L_i} k
+- Big weird structure example
+#+BEGIN_SRC
+  1---2               17
+  |   |                |
+  3---4---5---8---9---16
+         / \     / \
+        6---7   /   \
+               10   11--12
+               |        /
+               |       /
+               13    14
+                \    /
+                 \  /
+                  15
+#+END_SRC
+  - $N = 17$
+  - $E = 19$
+  - $l = 3 + 2 + 1$
+  - $L_1 = 4$, $L_2 = 3$, $L_3 = 7$, $L_12 = 7$, $L_23 = 10$, $L_13 = 11$, $L_123 = 14$
+  - $Z = 2^{13} \cosh^{19} k (1 + \tanh^{3} k + \tanh^{4} k + 2 \tanh^{7} k + \tanh^{10} k + \tanh^{11} k + \tanh^{14} k)$
+- Loops cannot share same edge i.e. each loop is a cycle / closed eulerian trail
+* Phase Transitions
+- Whats a phase? A set of macroscopic properties that are from the structure of a material (not the inherent properties of the particles)
+- Phase transition: A sudden discontinuos change in phase
+  - Ehrenfest Classifications
+    - First Order: Solid <- -> Liquid <- -> Gas
+    - Second Order: Paramagnetic <- -> Ferromagnetic
+    - Third Order: QCD
+  - Modern
+    - First Order: Latent Heat + Coexistance of phase
+    - Continuous: Divergence of Correlations at a critical point \implies power law decay of correlation
+* Symmetry and Order
+- Ising model
+  - Paramagnetic Phase: Random, isotropic, no bias for + or -
+  - Ferromagnetic Phase: Ordered, anisotropic, strong bias for either + or -
+  - 1 Symmetry Breaking
+  - In the presence of a magnetic field -> critical point at T_C
+- X-Y model
+  - Paramagnetic Phase: Random, isotropic, rotational symmetry
+  - Ferromagnetic Phase: Ordered, anisotropic, no rotational symmetry
+- Solid-Liquid-Gas
+  - Liquid Phase: isotropic, homogenous, rotationally invariant
+  - Solid Phase: anisotropic, homogenous, rotationally variant
+  - Gas Phase: isotropic, homogenous, rotationally invariant
+  - Solid -> Liquid: two symmetry breaking
+  - Liquid -> Gas: Critical point
+* Landau Mean Field Theory
+- $f = E/N = \frac12 Jzm^2 + a(m)$, where a(m) is an infinite sum of natural logarithm terms
+- with an expansion we can get f as a function of m, with a m^2 first term and m^4 second term
+  - $f(m) = \frac{r}{2} m^2 + u m^4$
+- $Z = \text{Tr}(e^{-\beta H_{micro}})$
+- $Z = \int e^{\beta H[\phi(x)]} \mathcal{D} \phi(x)$
+- Assumptions
+  - Locality: $\beta H = \int f[\phi(x)] dx$
+  - Analyticity: $f[\phi] = f_0 + a\phi + b\phi^2 + \dots$
+  - Symmetry: $\phi$ is $m$ therefore only even terms can exist in $m$ (Since odd terms would give vectors, which cannot equal a scalar)
+  - Stability: Order Parameter cannot drift to infinity, Free Energy cannot go to negative infinity
+    - In other words, the highest order term has to be positive
+- Putting all this together we have $Z = \int e^{-\beta \int f[\phi(x)] dx} \mathcal{D} \phi(x)$
+** Saddle Point Approximation
+- $I = \int e^{-f(x)} dx$
+  - This is essentially the definition of a delta function
+- If f(x) is analytical
+- $I = e^{-f_0} \sqrt{\frac{2 \pi}{f^{\prime \prime}}}$
+- We can apply this to the path integral
+  - $\beta H \approx -\ln Z = V \min [f]_\phi$
+** Landau Theory
+- $f(m) = f_0 + \frac{r}{2} m^2 + \frac{u}{4} m^4 + \dots + hm$
+- Under No external field
+  - $\frac{df}{dm} = 0$
+  - $m_0 = 0$
+  - $m = \pm \sqrt{\frac{-r}{u}}$
+  - for all positive r, solution is imaginary therefore non-physical
+  - for all negative r, there are 2 solutions, positive and negative
+  - at $r = 0$, there is one solution
+  - we can approximate $r$ and $u$ as functions of $t = \frac{T - T_C}{T_C}$
+  - m_\pm =
+- In the presence of a magnetic field
+  - $\frac{df}{dm} = 0$
+  - Along T = T_c
+    - $m \approx h^\frac13$
+    - $m \approx h^\frac{1}{\delta}$, $\delta$ => delta exponent
+- Susceptibility (amongus)
+  - \chi = \frac{\partial m}{\partial h} = 
+  - 
+- Heat Capacity
+  - C_v = 0 for t > 0, \frac{2 r_1^2}{4u} for t < 0
+- These approximations suck for 2D and 3D, but are mathematically accrate for 4D and above (and 1D i suppose)
+- Better approximation => Landau-Ginzberg which includes gradients of \phi (next lecture)

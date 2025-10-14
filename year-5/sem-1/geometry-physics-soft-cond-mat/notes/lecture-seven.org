@@ -1,0 +1,56 @@
+#+title: Lecture Seven
+#+subtitle: Arrested Phase Seperation
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* Model H Dynamics
+- Model A is non conserved dynamics => phase ordering
+- Model B and Model H are both conserved dynamics => phase seperation
+** Early Time Dynamics
+- Nothing changes. Nothing ever happens.
+- $\phi = \phi + \delta \phi$
+- $v = v_0 + \delta v$
+- Now we linearise
+  - \frac{\partial}{\partial t} \delta \phi + \delta v \cdot \nabla \delta \phi = M \nabla^2 (SAME EQN AS MODEL B)
+  - since  \delta v \cdot \nabla \delta \phi is non linear we can ignore it in our approximation
+** Late Time Dynamics
+- \frac{\partial \phi}{\partial t} + v \cdot \delta \phi = M \nabla^2 \mu
+- \rho \left[ \frac{\partial v}{\partial t} + v \cdot \nabla v \right] = - \nabla p + \eta \nabla^2 \phi - \phi \nabla \mu
+- \mu = \mu_0 + \frac{A}{L}
+- First we see what happens when the system is in balance
+  - v \approx 0
+  - \v \cdot \nabla \mu \approx M \nabla^2 \mu
+  - using dimensional analysis we have \frac{\partial L}{\partial t} \cdot \frac{1}{L} \approx \frac{\mu}{L^2}
+  - Therefore L \propto t^{\frac13}
+- Now we see if the Navier Stokes part is dominant
+  - This is called a hydrodynamic balance
+  - \eta \nabla^2 v \approx \phi \nabla \mu
+  - Again, we use dimensional analysis
+  - \eta \frac{v}{L^2} \approx \frac{\mu}{L}
+  - L \propto t
+- We can also have an inertial balance
+  - \rho \frac{\partial v}{\partial t} \approx - \phi \nabla \mu
+  - Dimensional Analysis
+  - \frac{\partial v}{\partial t} \approx \frac{\mu}{L}
+  - L \propto t^{\frac23}
+- Usually in Simulations, early time dynamics log L / log t \propto \frac13 and then later log L / log t \propto 1
+** Phase seperation
+- In model B and model H we have macroscopic phase seperation
+- But we can also have microscopic phase seperation
+  - no big droplet forms, only a bunch of small droplets remain
+- Examples of arrested phase seperation
+  - Binary mixture with chemical reactions
+    - The mixture tries to seperate, but the reaction at the boundary
+    - free energy => double well potential
+    - \frac{\partial \phi}{\partial t} = M \nabla^2 \mu
+    - \frac{d\rho_A}{d t} = - k_1 \rho_A + k_2 \rho_B
+    - \frac{d\rho_B}{d t} = + k_1 \rho_A - k_2 \rho_B
+    - Putting this together, we have a formula for free energy
+    - f = - \frac{a}{2} \phi^2 + \frac{a}{4} \phi^4 + \frac{\kappa}{2} \nabla^2 \phi
+    - \frac{\partial \phi}{\partial t} = M \nabla^2 (- a \phi + a \phi^3 - \kappa \nabla^2 \phi) - \alpha (\phi - \bar{\phi})
+    - Early time dynamics => start with \phi = \bar{\phi}
+    - This creates a range of stable wavevectors from 0 to q_0, q_0 > 0
+    - Holy shit we got mayo finally!
+    

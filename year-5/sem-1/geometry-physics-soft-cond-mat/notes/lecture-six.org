@@ -1,0 +1,46 @@
+#+title: Lecture Five
+#+subtitle: Model H
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* Model H
+- Model B with solvent flow
+  - $\phi$ => composition order parameter field
+  - $v$ => flow field
+- We want an equation for v in terms of \phi
+- We need to use parts of the Navier Stokes equation
+  - Math unecessary but useful. In the recording
+- $\frac{\partial \phi}{\partial t} = M \nabla^2 \mu$
+** Including v
+- Modifying equation for \phi
+  - $\frac{\partial \phi}{\partial t} + v \cdot \nabla \phi = M \nabla^2 \mu$
+  - This is called an advective flow
+- Adding an equation of v
+  - $\rho \left( \frac{\partial }{\partial t} v + v \cdot \nabla v \right) = - \nabla p + \nabla \sigma$
+  - $\sigma$ => Stress Tensor
+  - Force Balance for Fluid Elements (like F = ma)
+    - LHS is the analogue for ma
+    - RHS is the analogue for F
+  - $\rho (\partial_t v + v_\beta \partial_\beta v_\alpha = -\partial_\alpha p + \partial_\beta \sigma_{\alpha\beta}$
+  - $I = \int_V f_\alpha d^3 x$
+    - For contact forces, we expect I depends on surface only
+    - therefore $I = \int_S \sigma_{\alpha \beta} n_\beta d^3 x$
+- For a simple fluid, there is only stress from sheer
+  - $\sigma_{\alpha\beta} = \eta (\partial_\alpha v_\beta + \partial_\beta v_\alpha)$
+  - $\rho (\partial_t v + v_\beta \partial_\beta v_\alpha = -\partial_\alpha p + \eta \partial_\beta \partial_\beta v_\alpha$
+** Final Equation
+- $\rho (\partial_t v + v_\beta \partial_\beta v_\alpha = -\partial_\alpha p + \eta \partial_\beta \partial_\beta v_\alpha + \partial_\beta \sigma_{\alpha \beta}^{th}$
+  - In the reading list there is a book that makes deriving the stress tensor easier
+- Consider N particles in the influence of a force f_x getting displaced a distance \delta x against the direction of the force
+- $W = \sum f_i \cdot \delta x_i$
+- if the force is thermodynamic, we get the free energy
+- $\delta F = - \int \partial_\beta \sigma_{\alpha \beta}^{th} u_\alpha d^3x$
+- $\frac{\delta F}{\delta t} = - \int \partial_\beta \sigma_{\alpha \beta}^{th} v_\alpha d^3x$
+- $\frac{\delta F}{\delta t} = \int \mu \left[ - v_\alpha \partial_\alpha \phi + M \partial_\beta \partial_\beta \mu_alpha \right] dx$
+- $\partial_\beta \sigma_{\alpha \beta} = -\phi \partial_\alpha \mu$
+- *PUTTING ALL THIS TOGETHER WE HAVE THE FINAL EQUATIONS FOR THE MODEL*
+  - $\phi => \frac{\partial \phi}{\partial t} + v_\alpha \partial_\alpha \phi = M \partial_\beta \partial_\beta \mu$
+  - $v => \rho (\partial_t v + v_\beta \partial_\beta v_\alpha = -\partial_\alpha p + \eta \partial_\beta \partial_\beta v_\alpha - \phi \partial_\alpha \mu$
+- We can simplify in equilibrium since $\mu = 0$

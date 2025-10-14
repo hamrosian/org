@@ -1,0 +1,55 @@
+#+title: Lecture Eight
+#+subtitle: Motility Induced Phase Seperation (MIPS)
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* MIPS 🐇
+- its literally called MIPS like the fucking shit ass instruction set from the 90s??
+- maybe its named after the bunny from mario 64??
+- Phase seperation in an active system
+  - Run and Tumble system of self-propelled particles
+  - Hydrodynamic Equation => $\frac{\partial \rho}{\partial t} = - \nabla \cdot J$
+  - $\frac{\partial \rho}{\partial t} = - \nabla \cdot \left( \frac{v \tau}{3} \nabla \rho v \right)$
+    - if $v$ and $\tau$ are constant, we have $\frac{\partial \rho}{\partial t} = \frac{v^2 \tau}{3} \nabla^2 \rho$
+    - at changing $v = v_0 e^{-\frac{\lambda}{2} \rho}$, we have MIPS
+** Solving the Equation
+- $\frac{\partial \rho}{\partial t} = - \nabla \cdot \left( \frac{v \tau}{3} \nabla \rho v \right)$
+- In steady state, $\frac{v \tau}{3} \nabla \rho v$ has to be 0
+- $\rho \propto \frac{1}{v}$
+- Impossible at equilibrium because at equilibrium $\rho = e^{-\beta v}$
+- if velocity $v$ goes down with time $t$, we get a positive feedback loop
+- With both these conditions we get MIPS
+  - $v$ goes down where $\rho$ goes up
+  - $\rho$ goes up where $v$ does down
+  - this feedback gives us phase seperation, since any high density areas go to infinity
+- Linear Stability Analysis
+  - $\frac{\partial \rho}{\partial t} = - \nabla \cdot \left( \frac{v \tau}{3} \left( \left( \nabla \rho \right) v + \rho \nabla v \right) \right)$
+  - $\frac{\partial \rho}{\partial t} = - \nabla \cdot \left( \frac{v^2 \tau}{3} \left( 1 - \frac{\lambda \rho}{2} \right) \nabla \rho \right)$
+  - THis is effectively a diffusion equation, but it can go negative due to the  $- \frac{\lambda \rho}{2}$ term
+  - $\rho = \rho_0 + \delta \rho$
+  - $\frac{\partial}{\partial t} \delta \rho = - \nabla \cdot \left( \frac{v^2 \tau}{3} \left( 1 - \frac{\lambda \delta \rho}{2} \right) \right)$
+  - Using the ansatz $\delta \rho = \e^{\gamma t} e^{\rho x}$
+  - $\gamma = - q^2 D_{eff}(\rho_0)$
+  - we need to add a stabilising term $( - k q^4)$
+** Bacteria with Motility and Logistic Growth
+- $\frac{\partial \rho}{\partial t} = - \nabla \cdot \left( \frac{v \tau}{3} \nabla \rho v \right) + \alpha \rho \left( 1 - \frac{\rho}{\rho_0} \right)$
+- Linear Stability Analysis
+  - $\frac{\partial}{\partial t} \delta \rho = - \nabla \cdot \left( \frac{v^2 \tau}{3} \left( 1 - \frac{\lambda \delta \rho}{2} \right) \right) - \kappa (\nabla^2)^2 \delta \rho - \alpha \delta \rho$
+  - with the same ansatz, we get an unstable band at $0$ < $q$ < $\infty$
+  - $\gamma = - q^2 D_{eff} q^2 - k q^4 - \alpha$
+  - critical point $D_c$ when there is only 1 unstable point
+* BIPS
+- Bridge Induced Phase Seperation
+  - Reference to Death Stranding?? Sam Porter Bridges (nee Strand) the porter for bridges?
+- Nuclear Bodies => bodies of colloidal size formed by protein organisation
+- Start with non-mutually interacting protein binding with non-specific DNA
+- Protein Binds to one DNA -> Protein Binds to second DNA -> DNA density increases -> attracts more proteins -> More proteins increase DNA density -> ad infinatum
+- $\rho$ => chromatin density
+- $\phi$ => protein density
+- $f = \frac{a_1}{2} \rho^2 + \frac{a_2}{2} \phi^2 - \chi \rho \phi + \frac{a_\chi}{4} \rho^4 + \frac{\kappa}{2}(\nabla \rho)^2$
+- $\frac{\partial \rho}{\partial t} = M_\rho \nabla^2 \mu_\rho = M_rho \nabla^2 (\alpha_1 \rho - \chi \phi + \alpha_\chi \rho^3 + \kappa \nabla^2 \rho)$
+- $\frac{\partial \phi}{\partial t} = M_\rho \nabla^2 \mu_\phi = M_rho \nabla^2 (\alpha_2 \phi - \chi \rho)$
+  - $\chi \rho$ -> jesus reference?!
+- Inclusion of multivalent binders with specific binding induces arrested phase seperation

@@ -92,6 +92,14 @@ th, td{
     background-color: var(--bg-accent) !important;
 }
 
+.figure{
+  font-size: 0.75rem;
+}
+
+.figure img{
+  border: 0.1rem solid var(--em-color);
+}
+
 @media print {
   :root {
     --bg-color: #ffffff;

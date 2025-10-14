@@ -1,0 +1,40 @@
+#+title: Lecture Four
+#+subtitle: Model B
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* Model B
+- Conserved dynamics in an ising-like system
+- No velocity - no flow
+- Slow diffusion
+- Far time equilibrium state
+  - Bicontinous, you can go from one end to the other without changing phase
+  - Stripe formation is stable, not metastable
+** Equation at Equilibrium
+
+- $\phi(x,t)$ => local composition
+  - $\phi(x,t) = \frac{\rho_A - \rho_B}{\rho_A + \rho_B}$
+  - if we assume incompressibility, $\rho_A + \rho_B$ is a constant
+  - $\int \phi(x,t) d^3 x$ is constant because the system is conserved
+- $f = \frac{-a}{2} \phi^2 + \frac{b}{4} \phi^4 + \frac{\kappa}{2} (\nabla \phi)^2$
+
+#+ATTR_HTML: :width 75%
+#+CAPTION: The free energy density graph for a Model B-like system in an external asymmetric field
+#+NAME:   fig:SED-HR4049
+[[./images/asymmetric-double-well-2.5.png]]
+
+- The minimum in the linear limit will occur when the midpoint f_1 of a common tangent between two points \phi_1 and \phi_2 is lowest
+  - This would happen to be the common tangent of the two minima
+  - the derivatives at the two points have to be equal
+  - $\left(\frac{\partial f}{\partial \phi}\right)_{\phi_1} = \left(\frac{\partial f}{\partial \phi}\right)_{\phi_2}$
+  - We call $\frac{\partial f}{\partial \phi}$ the chemical potential \mu because that is what it is
+  - $\mu_1 = \mu_2$ (holy shit mewtwo mentioned?)
+- We need to make an analogy to the ideal gas to aid with our derivation
+  - $\int \phi d^3 x$ => constant
+  - $\frac{d\phi}{dt} + \nabla \cdot J = 0$
+  - $\implies 0 = \int_S J \cdot \hat{n} d^3 x$
+  - for the ideal gas, $J = - D \nabla \rho$. Therefore $\frac{d\rho}{dt} = D \nabla^2 \rho$
+  - for Model B, $J = - M \nabla \mu$. Therefore $\frac{d \phi}{dt} = M \nabla^2 \mu$
+  - $\mu = \frac{\delta F}{\delta \phi}$ in the general case

@@ -51,6 +51,7 @@ set terminal svg enhanced size ${WIDTH},${HEIGHT} \
 set output "${SVG_OUT}"
 
 unset key
+# set key top right
 set xlabel "${XLABEL}" tc 'black'
 set ylabel "${YLABEL}" tc 'black'
 set style fill transparent solid 0.35 noborder
@@ -70,18 +71,19 @@ EOF
 for i in "${!INPUT_FILES[@]}"; do
     FILE="${INPUT_FILES[$i]}"
     COLOR=${ED_COLORS[$(( i % ${#ED_COLORS[@]} ))]}
-
+    label=$(echo $FILE | sed -E 's/.*-([0-9.]+)\.dat/\1/')
+    echo $FILE
     SEP=", \\"
     if [ "$i" -eq $((NFILES - 1)) ]; then SEP=""; fi
 
-    echo "    \"${FILE}\" using 1:2 with lines lc rgb '${COLOR}'${SEP}" >> "$TMP_SCRIPT"
+    echo "    \"${FILE}\" using 1:2 with lines lc rgb '${COLOR}' title '$label' ${SEP}" >> "$TMP_SCRIPT"
 done
 
 # Run gnuplot
 gnuplot "$TMP_SCRIPT"
 
-# Convert to PNG at 2× resolution
-rsvg-convert -w $((WIDTH*2)) -h $((HEIGHT*2)) "$SVG_OUT" -o "$PNG_OUT"
+# Convert to PNG at 4× resolution
+rsvg-convert -w $((WIDTH*4)) -h $((HEIGHT*4)) "$SVG_OUT" -o "$PNG_OUT"
 
 rm "$TMP_SCRIPT"
 echo "Created: $SVG_OUT and $PNG_OUT"

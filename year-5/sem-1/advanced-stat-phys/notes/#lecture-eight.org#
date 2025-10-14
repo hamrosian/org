@@ -1,0 +1,53 @@
+#+title: Lecture Seven
+#+subtitle: Correlation Functions
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* Landau-Ginzberg to Correlation Functions
+- Helpful Info
+  - $FT[\nabla^2 g(x)] = - || k ||^2 g(k)$
+  - $\frac{\delta F}{\delta \phi} = \sum^N_{i=0} (-1)^{i} \nabla^i \frac{\partial f}{\partial \nabla^i \phi}$
+  - Euler-Lagrange holds at equilibrium
+  - \frac{\delta \phi(x)}{\delta \phi(\bar(x) = \delta(x - \bar{x})} - the second delta is a dirac delta
+- They really shouldve just merged GPSCM and ASP huh
+- In LG Ising Model
+  - f = - hm + \frac{r}{2} m^2 + \frac{u}{4} m^4 + \frac{c}{2} (\nabla m)^2
+  - r = r_0 t
+  - t = \frac{T - T_c}{T_c}
+  - m \propto t^\beta
+  - m \propto h^{\frac{1}{\delta}}
+  - \chi \propto t^{-\gamma}
+  - C_v \propto t^{-\alpha}
+  - \eta \propto t^{-\nu}
+  - g \propto \frac{1}{\abs{x - x^\prime}^{d - 2 + \eta}}
+  |----------+------------+--------------+---------------+---------------|
+  | variable | Mean Field | Experimental | LG-Ising (3D) | LG-Ising (2D) |
+  |----------+------------+--------------+---------------+---------------|
+  | \beta    |            |              |               |               |
+  | \delta   |            |              |               |               |
+  | \gamma   |            |              |               |               |
+  | \alpha   |            |              |               |               |
+  | \nu      |            |              |               |               |
+  | \eta     |            |              |               |               |
+  |----------+------------+--------------+---------------+---------------|
+** Spatial Autocorrelation
+- g(x, x^{\prime}) = <m(x), m(x^{\prime}) - <m(x)> <m(x^{\prime}>
+- at equilibrium, \frac{\partial f}{\partial m} - \nabla \frac{\partial f}{\partial \nabla m} = 0
+- -h(x) + r m(x) + u m^3(x) - c \nabla^2 m(x) = 0
+- Now taking the derivative of this with respect to h we have
+- 0 = \delta(x - x) + rg(x,x) + 3um^2g - c \nabla^2 g
+  - (r + 3um^2 - c nabla^2) g = \delta(x-x^\prime)
+  - g is Greene's function
+  - back to this bullshit again
+- Near the critical point, magnetisation m \approx 0
+- Therefore we can simplify to (r - c \nabla^2) g = \delta(x-x^\prime)
+- We now do a fourier transform
+- 1 = (r - c k^2) \bar{g}(k)
+- \bar{g}(k) = \frac{1}{r + c k^2} - Ornstein-Zernike Equation
+** Correlation Length
+- \eta = \sqrt{\frac{c}{r}} \propto r^{frac12} \propto t^{\frac12}
+- in other words, \nu = \frac{1}{2}
+- we take an inverse fourier transform to get g(x)
+  - we will get something like g(x) = K \frac{1}{\abs{y}^{d-2}} C \propto \frac{1}{\abs{x - x^\prime}^{d-2 + \eta}}, here K and C and arbitrary scaling factors

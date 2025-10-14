@@ -1,0 +1,44 @@
+#+title: Phase on my Diagram till I Solid
+#+subtitle: Lecture Five
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* The Project
+- Oral Presentation
+- Submit slides 17th Nov
+- 8-minute long presentation
+- Submit choice by next tuesday
+* Phase Diagrams
+- Gibbs Phase Rule => F = C - P + 2
+  - F => degrees of freedom
+  - C => Number of Components
+  - P => number of stable phases
+- For water
+  - F = 0, Triple Point
+  - F = 1, Phase Boundary
+  - F = 2, Stable Phase
+- Clausius Clapeyron
+  - At any phase boundary G_1 = G_2, dG_1 = dG_2
+  - dT \Delta S - \dP \Delta V = 0
+  - \frac{dT}{dP} = \frac{\Delta V}{\Delta S}
+  - LC Principle, when P increases, V has to decrease
+** Ice Phase Diagram
+- higher than II => Ice V, Ice VI, Ice III, Ice Ih
+- higher than VIII => Ice VII, Ice VI
+- Ice VIII => Ordered Structure, W = 1
+  - S_{conf} = k_B ln(W_{conf}) = k_B ln(1) = 0 J/K mol
+- Ice VII => Disordered Structure, W = 1.5
+  - S_{conf} = k_B ln(W_{conf}) = k_B ln(1.5) = 3.4 J/K mol
+- G = PV - TS
+  - More entropy at higher temperatures
+  - More entropy at lower pressures
+- Consider now Ice VII
+  - since the hydrogen bonds can "flip" we have essentially 2 Equal and opposite LJ potentials
+  - A very rough approximation of this is a finite square potential
+  - The height of the potential will decrease as pressure increases
+  - at 50 GPa, no tunneling
+  - meaningful tunneling at 70 GPa
+  - single well at 92 GPa - Ice VII => Ice X phase transition
+  - increase temperature at 92 GPa => superionicity

@@ -1,0 +1,125 @@
+% Created 2025-10-03 Fri 12:26
+% Intended LaTeX compiler: pdflatex
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\author{Pulkit Mohata}
+\date{\today}
+\title{Tutorial Two\\\medskip
+\large Model B Dynamics}
+\hypersetup{
+ pdfauthor={Pulkit Mohata},
+ pdftitle={Tutorial Two},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 30.2 (Org mode 9.7.11)}, 
+ pdflang={English}}
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\section{Question One}
+\label{sec:org1b7a652}
+\subsection{Question}
+\label{sec:orgf70b921}
+A binary fluid is described by the standard homogeneous free energy density,
+$$f = - \frac{a}{2} \phi^2 + \frac{b}{4} \phi^4$$
+with \(b > 0\), and where \(\phi\) is the local composition order parameter.
+\begin{enumerate}
+\item For a fixed value of \(b > 0\), find the coexisting values of the composition order parameter as a function of \(a\) (note \(a\) can be either negative or positive).
+\item Find the spinodal line, and draw it in the phase diagram found in the previous part (e.g., still in the \((\phi, a)\) plane, for a fixed value of \(b\)).
+\end{enumerate}
+\subsection{Answer}
+\label{sec:org0e73cb3}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.9\linewidth]{./graphs/quartic-quadratic-0.0.png}
+\caption{The free energy density for various positive values of \(a\), with \(b = 10\). Data created using python and numpy. Graph plotted using gnuplot.}
+\end{figure}
+\subsubsection{Part One}
+\label{sec:org9ce52a6}
+We need to find the coexisting values of the composition order parameter \(\phi\), which would be the values for which the change in \mathcal{F} with respect to \(\phi\) is 0. In other words,
+\begin{align}
+  \frac{\delta \mathcal{F}}{\delta \phi} &= 0
+\end{align}
+We can use the Euler-Lagrange equation for this, (mostly because I cannot be bothered to actually do functional integration and differentiation). Using Euler Lagrange we have,
+\begin{align}
+  \frac{\delta F}{\delta q} &= \sum_{i=0}^{\infty} (-1)^i \nabla^i \frac{\partial f}{\partial (\nabla^i q)} = 0 \\
+  \implies \frac{\delta \mathcal{F}}{\delta \phi} &= \frac{\partial f}{\partial \phi} = 0 \\
+  &\implies - a \phi + b \phi^3 = 0 \\
+  &\implies \phi = \sqrt{\frac{a}{b}}
+\end{align}
+Since we have 2 solutions, we need to find out if a common tangent exists between the two. Normally this would require higher order derivatives, but since we know that the function is even and the points are symmetric around the y-axis, we can simply assume the common tangent is a straight line with equation \(y = f(\phi_\pm)\) where \(\phi_\pm\) are the two values of \(\phi\) we just found.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.9\linewidth]{./graphs/asymmetric-double-well-0.0.png}
+\caption{The common tangent construction for the two minima of \(f\) at \(a = 5\) and \(b = 10\). Data created using python and numpy. Graph plotted using gnuplot.}
+\end{figure}
+\subsubsection{Part Two}
+\label{sec:org3a91f32}
+Recall from the previous part that \(\phi = \sqrt{\frac{a}{b}}\) gives us the coexisting points. This is the equation for the binodal line. For the spinodal line, we need to evaluate the second derivative of the free energy with respect to order paramenter. When this value is 0, we will get the spinodal line equation.
+\begin{align}
+  \frac{\partial}{\partial \phi} \frac{\partial f}{\partial \phi} &= 0 \\
+  - a + 3 b \phi^2 &= 0 \\
+  \phi &= \sqrt{\frac{a}{3b}}
+\end{align}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.9\linewidth]{./graphs/quartic-quadratic-binodal.png}
+\caption{The spinodal (crimson) and binodal (sapphire) lines for \(b = 10\). Data created using python and numpy. Graph plotted using gnuplot.}
+\end{figure}
+\section{Question Two}
+\label{sec:org818eb4c}
+\subsection{Question}
+\label{sec:org2066755}
+A binary mixture is described by the following free energy density,
+$$ f = - \frac{a}{2} \phi^2 + \frac{b}{4} \phi^4 - \frac{\kappa}{2} \left( \nabla \phi \right)^2 + \frac{\lambda}{2} \left( \Delta \phi \right)^2 $$
+where \(a\), \(b\), \(\kappa\) and \(\lambda\) are all positive, and \(\phi(x)\) is the local composition, which satisfies the global conservation law, \(\int \phi - \phi_0 d^3x = 0\) with \(\phi_0 \gt 0\) a constant, equal to the overall composition.
+\begin{enumerate}
+\item Write down the equation determining the evolution of the order parameter, \(\phi(x,t)\), in the case without noise. [Consider a constant mobility, \(M\)]
+\item How can you include fluctuations?
+\item In the deterministic case (no noise), perform a linear stability analysis close to the state with \(\phi\) ≡ \(\phi\)\textsubscript{0}, and find the dispersion relation characterising the dynamics of a small fluctuation close to \(\phi_0\).
+\item Show that if the free energy density is given by \(f = - \frac{a}{2} \phi^2 + \frac{b}{4} \phi^4 - \frac{\kappa}{2} \left( \nabla \phi \right)^2 + \frac{\lambda}{2} \left( \partial_\alpha \partial_\beta \phi \right)^2\), the resulting equations of motion for \(\phi(x)\) are the same as those found in parts 1 and 2.
+\end{enumerate}
+\subsection{Answer}
+\label{sec:orgaa35289}
+\subsubsection{Part One}
+\label{sec:org6195f9f}
+Remember from Model B Dynamics that we can describe the dynamics of a conserved system like this using the equation \(\frac{\partial \phi}{\partial t} = - M \nabla^2 \frac{\delta \mathcal{F}}{\delta \phi}\). We will once again be using the Euler-Lagrange equation to evaluate this (because I cannot be bothered to do actual math with vectors and surfaces).
+\begin{align}
+  \frac{\delta \mathcal{F}}{\delta \phi} &= \frac{\partial f}{\partial \phi} - \nabla \frac{\partial f}{\partial \nabla \phi} + \Delta \frac{\partial f}{\partial \Delta \phi} \\
+  &= (- a \phi + b \phi^3) - \nabla \left( \kappa \nabla \phi \right) + \nabla^2 \left(\lambda \nabla^2 \phi\right) \\
+  &= (- a \phi + b \phi^3) - \kappa \nabla^2 \phi + \lambda (\nabla^2)^2 \phi
+\end{align}
+Now we can input this into the original equation from Model B and get the answer
+\begin{align}
+  \frac{\partial \phi}{\partial t} &= M \nabla^2 \cdot \left( \frac{\delta \mathcal{F}}{\delta \phi} \right) \\
+  &= M \left[ \nabla^2 (- a \phi + b \phi^3) - \kappa \nabla^4 \phi + \lambda \nabla^6 \phi \right]
+\end{align}
+Notice that all the gradients in the equation have even powers. This fact will allow us to use a fourier ansatz for the next part (and ensure we get a real valued solution)
+\subsubsection{Part Two}
+\label{sec:org6fe57c6}
+\subsubsection{Part Three}
+\label{sec:orgc2bb006}
+For a small fluctuation near \(\phi_0\) we can model \(\phi\) as \(\phi = \phi_0 + \delta \phi\) where \(\delta \phi\) is a small quantity. Using this we can linearise the equation from part one.
+\begin{align}
+  \frac{\partial \phi}{\partial t} &= M \left[ \nabla^2 (- a (\delta \phi) + 3 b \phi_0^2 \delta \phi) - \kappa \nabla^4 (\delta \phi) + \lambda \nabla^6 (\delta \phi) \right]
+\end{align}
+Notice that since \(\phi\)\textsubscript{0} is a constant, and we are only ever interested in \(\nabla \phi\), our equation remains only in terms of \(\delta \phi\). Also, since \(\delta \phi\) is infinitesmal, we can ignore any higher order terms in \(\delta \phi\). We will now use an ansatz for \(\delta \phi\) that will let us evaluate the equation. The ansatz we will be using is \(\delta \phi = e^{\nu t} \cdot e^{\iota q \cdot x}\). Convince yourself that for appropriate values of \(\nu\) and \(q\) this ansatz can be arbitrarily small. Now we will be evaluating the equation using this.
+\begin{align}
+  \frac{\partial \phi}{\partial t} &= M \left[ \nabla^2 (- a (e^{\nu t} \cdot e^{\iota q \cdot x}) + 3 b \phi_0^2 (e^{\nu t} \cdot e^{\iota q \cdot x})) - \kappa \nabla^4 (e^{\nu t} \cdot e^{\iota q \cdot x}) + \lambda \nabla^6 (e^{\nu t} \cdot e^{\iota q \cdot x}) \right] \\
+  &= M \left[ (a - 3 b \phi_0^2) q^2 + \kappa q^4 + \lambda q^6 \right] 
+\end{align}
+\end{document}

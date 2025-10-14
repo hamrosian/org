@@ -1,0 +1,55 @@
+#+title: Lecture Eight
+#+subtitle: Liquid Crystals
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* Liquid Crsytals
+- Head-Tail symmetric
+- All molecules aligned in the nematic phase - orientational order
+- No molecules aligned in the isotropic phase - no orientational order
+- Director => defined as a unit vector in the direction of the semi-major axis of the ellipsoid molecule
+- We can take an arbitrary normal vector n, and then take the angle between n and the director u to get an angle theta
+- for the isotropic phase
+  - for cos theta in the range -1 to 1,
+- for the nematic phase
+  - peak at +1 and -1
+- Due to head-tail symmetry, cos(theta) = cos(-theta) = -cos(theta), i.e. we always have an even function
+** Finding an OrderParameter
+- Lets take the average of cos \theta and see
+  - Clearly this would be 0 because its an even function
+- We can instead take the average of cos^2 \theta
+  - For the isotropic phase we get an order parameter of \frac13
+  - For the nematic phase we get an order parameter of 1
+- q = \frac32 <cos^2 theta> - \frac12 => Maier-Saupe Order Parameter
+- 0 \lte q \lte 1
+** Maier Saupe Theory for Isotropic-Nematic Transitions
+- f(q) => [HOMOGENOUS, FOR THERMODYNAMIC EQUILIBRIUM]
+  - Non Conserved - Analogous to Model A
+  - f = \frac{r}{2} q^2 - \frac{w}{3} q^3 + \frac{u}{4} q^4
+  - cubic term makes the transition discontinuous, i.e. there will be a latent heat
+  - r > 0 or r < 0, but never r = 0
+  - u > 0
+  - w > 0
+- Finding the minima
+  - \frac{\partial f}{\partial q} = rq - wq^2 + uq^3 = 0
+  - solutions => q = \frac{w \pm \sqrt{w^2 - 4ru}}{2r}, 0
+  - r^* = \frac{w^2}{4u}
+  - r > r^* > 0 => One solution at q = 0, *Stable Isotropic*
+  - 0 < r < r^* => Two solutions, One at 0, other may be > 0 or < 0
+    - 0 < r_c < r < r^* => Second solution is isotropic i.e. f > 0, *Stable Isotropic*
+    - 0 < r < r_c < r^* => Second solution is nematic i.e. f < 0 *Metastable Nematic*
+  - r < 0 => One solution with f < 0 *Stable Nematic*
+  - r_c = \frac29 \frac{w^2}{u}
+** Describing Direction
+- f_d(\nabla n) => Distortion Free Energy Density
+- f_d(\nabla n) = \frac{\kappa_{11}}{2} \left( \nabla \cdot n \right)^2 + \frac{\kappa_22}{2} \left( n \cdot \left( \nabla \cross n \right) \right)^2 + \frac{\kappa_{33}}{2} \left( n \cross \left( \nabla \cross n \right) \right)^2
+  - \kappa_{11} => Splay Constant
+  - \kappa_{22} => Twist Constant
+  - \kappa_{33} => Bend Constant
+** Physical Significance in the Landau Expansion
+- Linear Terms => External Field
+- Quadratic Term => Stickiness (think van der waals)
+- Cubic Term =>
+- Quadratic Term => Stabilising Term

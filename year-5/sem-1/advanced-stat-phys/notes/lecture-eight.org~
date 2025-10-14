@@ -1,0 +1,43 @@
+#+title: Lecture Three
+#+subtitle: More on the Ising Model
+#+author: Pulkit Mohata
+#+email: s2150980@ed.ac.uk
+#+html_head: <link rel="stylesheet" type="text/css" href="/home/hamros/Documents/org/styles/physics.css" />
+#+options: html-postamble:nil
+
+* Flory Huggins mean field theory
+- Lattice gas with empty/filled sites
+  - $N_S$ => Empty sites
+  - $N$ => Filled sites
+  - $\phi = \frac{N}{N_S}$
+  - $\Omega = \frac{N+N_S}{N! N_S!}$
+  - $S = k_B \log \Omega = N_tot k_B \left[ - \phi \log \phi - (1-\phi) \log (1-\phi) \right]$
+  - Consider the number of states at $\phi = 0$ and $\phi = 1$
+    - $\Omega = 1$ in both cases, i.e. there is only one way to arrange an empty or full lattice
+    - Therefore we can put this in the $S$ expression and get a relation
+** True Flory Huggins (coz everything else was false i guess?)
+- Polymers
+- Polymers can bend and turn and coil and stuff
+- Finding the number of configurations mean you have to determine a series of non trivial calcilations
+  - $M$ = length of each polymer
+  - $S = k_B \log \Omega = N_{tot} k_B \left[ - \frac{\phi}{M} \log \phi - (1-\phi) \log (1-\phi) \right]$
+  - $S_{mix} = k_B \left[ \frac{\phi}{M} log \phi - (1-\phi) \log (1-\phi) \right]$
+  - Energetic/Enthalpy Contribution
+    - Don't you just love 19th century nomenclature
+    - Next Neighbour Interaction
+  - $E_i = k_B T \left[ \frac12 \chi_mm \phi^2 + \chi_sm (1 - \phi)(\phi) + \frac12 \chi_ss (1-\phi)^2  \right]$
+  - $[E_{mix}]_{i} = k_B T\left[ \frac12 \right]$
+  - Free Energy (he aint done nothing wrong!)
+    - $F_{mix} = E_{mix} - T S_{mix} = k_B T \left[\frac{\phi}{M} \log \phi - (1-\phi) \log (1-\phi) + \chi \phi (1- \phi) \right]$
+    - $\frac{\delta F_{mix}}{\delta \phi} = \log \phi - \log(1-\phi) + \chi (1 - 2\phi)$
+    - $\frac{\delta^2 \mathcal{F}_{mix}}{\delta \phi^2} = \frac{1}{\phi} - \frac{1}{1-\phi} - 2 \chi$
+    - At various values of \chi we get either 2 minima or 1 minima, with 1 maxima or 0 maxima
+** Linear Stability Analysis
+- Conservation of number in Flory Huggins
+- Phase seperation
+  - Consider mixture with 2 concentrations \phi_1 and \phi_2
+  - Now Total conseravation would say that we have \phi_0 = f_1 \phi_1 + f_2 \phi_2
+  - $\frac{\delta}{\delta \phi}\frac{\delta F}{\delta \phi} < 0$ => unstable state
+  - $\frac{\delta}{\delta \phi}\frac{\delta F}{\delta \phi} > 0$ => stable state
+  - In our example he stable and unstable points
+- 
